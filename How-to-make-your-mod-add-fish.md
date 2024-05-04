@@ -13,7 +13,7 @@ First you need a blueprint, In FTL Fishing blueprints look like this:
 	<tip>tip_fish_food</tip>
 	<title>Science Fish</title>
 	<short>Science Fish</short>
-	<desc>An R&D space fish, when consumed gives a +5% health bonus to all crew</desc>
+	<desc>An science fish, when consumed gives a +5% health bonus to all crew</desc>
 	<tooltip>Fish</tooltip>
 	<damage>0</damage>
 	<sp>0</sp>
