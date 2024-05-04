@@ -155,7 +155,7 @@ Now you need to make a way to use your fish, this is done by addending a new cho
 Some fish you only want the user to consume once, and so you'll have to make a HS req to check that, however most fish can just be appended in this form:
 ```xml
 <mod:findName type="event" name="STORAGE_CHECK_FISHING_FOOD">
-  <mod-append:choice req="FISH_FOOD_RAD_1>
+  <mod-append:choice req="FISH_FOOD_RAD_1">
     <text>Cook the Science Fish. (+5% max health)</text>
     <event>
       <remove name="FISH_FOOD_RAD_1"/>
