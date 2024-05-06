@@ -82,7 +82,7 @@ In FTL Fishing there are 6 important blueprint lists for fish
 </blueprintList>
 ```
 
-Outside of those lists you should create your own lists or create events which give your fish, see part 6.
+Outside of those lists you should create your own lists or create events which give your fish, see part 7.
 
 ## Part 4 Fish Glossary and Consumption
 
@@ -230,7 +230,56 @@ Finally you'll want to define what the fish augment does.
 </augments>
 ```
 
-## Part 6 Fish Looting Events
+## Part 6 Fish Stat Tracking
+
+Now an important feature to add is the ability for the player to see the number of times they've consumed your fish, in order to do so you'll want to append 5 choices to the corresponding event.
+In this example the choices are being appended to the basic fish event.
+```xml
+<mod:findName type="event" name="STORAGE_CHECK_FISHING_STATS_1">
+    <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="1" max_lvl="1">
+        <text>1 Consumed</text>
+        <event>
+            <text>A</text>
+            <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
+            <weapon name="FISH_FOOD_RAD_1"/>
+        </event>
+    </mod-append:choice>
+    <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="2" max_lvl="2">
+        <text>2 Consumed</text>
+        <event>
+            <text>A</text>
+            <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
+            <weapon name="FISH_FOOD_TIBERIUM"/>
+        </event>
+    </mod-append:choice>
+    <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="3" max_lvl="3">
+        <text>3 Consumed</text>
+        <event>
+            <text>A</text>
+            <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
+            <weapon name="FISH_FOOD_TIBERIUM"/>
+        </event>
+    </mod-append:choice>
+    <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="4" max_lvl="4">
+        <text>4 Consumed</text>
+        <event>
+            <text>A</text>
+            <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
+            <weapon name="FISH_FOOD_RAD_1"/>
+        </event>
+    </mod-append:choice>
+    <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="5">
+        <text>5+ Consumed</text>
+        <event>
+            <text>A</text>
+            <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
+            <weapon name="FISH_FOOD_RAD_1"/>
+        </event>
+    </mod-append:choice>
+</mod:findName>
+```
+
+## Part 7 Fish Looting Events
 
 Loot tables are done in the XML, specifically in `events_special_lightspeed.xml.append`.
 We'll start with sectors, in order to determine which loot table a sector should use, the variable `fish_sector` should be set on the `SECTOR_ENTER` event. This allows the game to tell which sector you're in, and which loot table to use.
@@ -245,6 +294,7 @@ In order to add things to a loot table you'll need to find the corresponding loo
 A loot table will look like this:
 ```xml
 <event name="FISH_LEECH_3">
+  <variable name="fish_caught" op="add" val="1"/>
   <loadEventList seeded="false" generate="false">
     <event load="FISH_SCRAP_3"/>
     <event load="FISH_SCRAP_3"/>
