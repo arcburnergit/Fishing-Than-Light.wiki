@@ -249,7 +249,7 @@ In this example the choices are being appended to the basic fish event.
         <event>
             <text>A</text>
             <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
-            <weapon name="FISH_FOOD_TIBERIUM"/>
+            <weapon name="FISH_FOOD_RAD_1"/>
         </event>
     </mod-append:choice>
     <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="3" max_lvl="3">
@@ -257,7 +257,7 @@ In this example the choices are being appended to the basic fish event.
         <event>
             <text>A</text>
             <loadEvent>STORAGE_CHECK_FISHING_STATS_4</loadEvent>
-            <weapon name="FISH_FOOD_TIBERIUM"/>
+            <weapon name="FISH_FOOD_RAD_1"/>
         </event>
     </mod-append:choice>
     <mod-append:choice blue="false" hidden="false" req="FISH_AUG_RAD_1" lvl="4" max_lvl="4">
